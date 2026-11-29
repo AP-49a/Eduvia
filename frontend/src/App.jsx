@@ -8,6 +8,8 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
+import ForgotPassword from './pages/ForgotPassword.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
 import Home from './pages/Home.jsx';
 import Search from './pages/Search.jsx';
 import Bookings from './pages/Bookings.jsx';
@@ -59,6 +61,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Signup />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
       </Route>
       <Route path="/search" element={<><Navbar /><main className="container app-content"><Search /></main><Footer /></>} />
       <Route path="/about" element={<><Navbar /><main className="container"><About /></main><Footer /></>} />

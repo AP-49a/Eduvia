@@ -21,6 +21,9 @@
   background: var(--dash-canvas);
   color: var(--dash-ink);
   font-family: Inter, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 [data-theme="dark"] .dashboard-shell {
@@ -130,6 +133,7 @@
   min-height: calc(100vh - 64px);
   margin-left: 236px;
   padding: 24px 30px 56px;
+  min-width: 0;
 }
 
 .dashboard-welcome {

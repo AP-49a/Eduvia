@@ -19,6 +19,12 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 
+const formatExternalUrl = (url) => {
+  if (!url) return '#';
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+};
+
 export const UserProfile = () => {
   const { username } = useParams();
   const { user: currentUser } = useAuth();
@@ -258,17 +264,17 @@ export const UserProfile = () => {
                   {/* Social Links */}
                   <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '20px' }}>
                     {profile.portfolioLinks.linkedin && (
-                      <a href={`https://${profile.portfolioLinks.linkedin}`} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <a href={formatExternalUrl(profile.portfolioLinks.linkedin)} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <LinkIcon size={12} /> LinkedIn Profile
                       </a>
                     )}
                     {profile.portfolioLinks.github && (
-                      <a href={`https://${profile.portfolioLinks.github}`} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <a href={formatExternalUrl(profile.portfolioLinks.github)} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <LinkIcon size={12} /> GitHub Repos
                       </a>
                     )}
                     {profile.portfolioLinks.website && (
-                      <a href={`https://${profile.portfolioLinks.website}`} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <a href={formatExternalUrl(profile.portfolioLinks.website)} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <LinkIcon size={12} /> Personal Website
                       </a>
                     )}
@@ -279,7 +285,7 @@ export const UserProfile = () => {
                     <div key={idx} style={{ marginBottom: '16px', paddingBottom: '12px', borderBottom: idx < profile.projects.length - 1 ? '1px solid var(--glass-border)' : 'none' }}>
                       <h4 style={{ fontSize: '14px', fontWeight: 600 }}>{p.title}</h4>
                       <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>{p.description}</p>
-                      {p.link && <a href={p.link} target="_blank" rel="noreferrer" style={{ fontSize: '11px', color: 'var(--secondary)', textDecoration: 'none', marginTop: '6px', display: 'inline-block' }}>Visit link</a>}
+                      {p.link && <a href={formatExternalUrl(p.link)} target="_blank" rel="noreferrer" style={{ fontSize: '11px', color: 'var(--secondary)', textDecoration: 'none', marginTop: '6px', display: 'inline-block' }}>Visit link</a>}
                     </div>
                   ))}
                 </GlassCard>

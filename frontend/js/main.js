@@ -222,8 +222,8 @@ function renderFooter() {
           <div>
             <h4 class="footer-heading">Legals</h4>
             <ul class="footer-links">
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">Terms of Service</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
             </ul>
           </div>
         </div>
