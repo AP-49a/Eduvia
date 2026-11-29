@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 .app-content:has(.dashboard-shell) {
   width: 100%;
@@ -27,13 +27,13 @@
 }
 
 [data-theme="dark"] .dashboard-shell {
-  --dash-canvas: #0b1220;
-  --dash-surface: #111c31;
-  --dash-ink: #f1f5f9;
-  --dash-muted: #a3b2c8;
-  --dash-border: #29364b;
-  --dash-blue: #8ab4ff;
-  --dash-blue-soft: rgba(96, 165, 250, .14);
+  --dash-canvas: #0a1322;
+  --dash-surface: #101c30;
+  --dash-ink: #ffffff;
+  --dash-muted: #94a3b8;
+  --dash-border: #233450;
+  --dash-blue: #3b82f6;
+  --dash-blue-soft: rgba(59, 130, 246, .16);
   --dash-green: #6ee7b7;
   --dash-green-soft: rgba(52, 211, 153, .13);
 }
@@ -79,7 +79,7 @@
   inset: 64px auto 0 0;
   width: 236px !important;
   height: auto !important;
-  padding: 24px 8px 14px !important;
+  padding: 20px 14px 14px !important;
   display: flex;
   flex-direction: column;
   gap: 4px !important;
@@ -97,7 +97,7 @@
 .dashboard-sidebar a {
   border: 0 !important;
   border-radius: 8px !important;
-  padding: 11px 14px !important;
+  padding: 11px 10px !important;
   color: #475569 !important;
   font: 500 14px Inter, sans-serif !important;
   gap: 12px !important;
@@ -121,8 +121,8 @@
 .dashboard-sidebar::after {
   content: '↔  Peer learning active';
   display: block;
-  margin: auto -8px 0;
-  padding: 18px 20px 8px;
+  margin: auto -14px 0;
+  padding: 18px 24px 8px;
   border-top: 1px solid var(--dash-border);
   color: var(--dash-muted);
   font-size: 12px;
@@ -164,6 +164,7 @@
 .recommended-card h3,
 .rail-card h3 {
   font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-weight: 700;
   color: var(--dash-ink);
   letter-spacing: -.035em;
 }

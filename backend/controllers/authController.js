@@ -84,7 +84,7 @@ exports.login = async (req, res, next) => {
     }
 
     if (user.accountStatus === 'suspended') {
-      return res.status(403).json({ success: false, message: 'This account is suspended. Contact SkillSwap support for help.' });
+      return res.status(403).json({ success: false, message: 'This account is suspended. Contact Eduvia support for help.' });
     }
 
     // Generate token and set cookie

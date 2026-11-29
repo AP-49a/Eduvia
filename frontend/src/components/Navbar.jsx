@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
-import SkillSwapLogo from './SkillSwapLogo.jsx';
+import EduviaLogo from './EduviaLogo.jsx';
 import { useNotification } from '../context/NotificationContext.jsx';
 import api from '../utils/api.js';
 import {
@@ -36,6 +36,7 @@ export const Navbar = () => {
 
   const profileRef = useRef(null);
   const notiRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     if (!user) {
@@ -56,7 +57,7 @@ export const Navbar = () => {
     setSearchQuery('');
   };
 
-  // Close dropdowns on click outside
+  // Close dropdowns on click outside or Escape
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
@@ -65,10 +66,28 @@ export const Navbar = () => {
       if (notiRef.current && !notiRef.current.contains(event.target)) {
         setNotiDropdownOpen(false);
       }
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setProfileDropdownOpen(false);
+        setNotiDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   // Fetch notifications
   const fetchNotifications = useCallback(async () => {
@@ -121,7 +140,7 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="glass-panel app-navbar" style={{
+    <nav ref={navRef} className="glass-panel app-navbar" style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -145,8 +164,8 @@ export const Navbar = () => {
         gap: '24px',
       }}>
         {/* Branding Logo */}
-        <Link to="/" className="navbar-brand" aria-label="SkillSwap home">
-          <SkillSwapLogo />
+        <Link to="/" className="navbar-brand" aria-label="Eduvia home">
+          <EduviaLogo />
         </Link>
 
         <form className="navbar-search" onSubmit={handleSearch} role="search">
@@ -161,17 +180,7 @@ export const Navbar = () => {
         </form>
 
         {/* Desktop Navigation Links */}
-        <div style={{ display: 'none', gap: '24px', alignItems: 'center' }} className="desktop-nav-links-wrap">
-          <style>{`
-            @media (min-width: 768px) {
-              .desktop-nav-links-wrap {
-                display: flex !important;
-              }
-              .mobile-toggle {
-                display: none !important;
-              }
-            }
-          `}</style>
+        <div style={{ display: 'none', gap: '24px', alignItems: 'center', flexShrink: 0 }} className="desktop-nav-links-wrap">
           <Link to="/search" style={{
             color: location.pathname === '/search' ? 'var(--secondary)' : 'var(--text-secondary)',
             textDecoration: 'none',
@@ -180,6 +189,7 @@ export const Navbar = () => {
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
+            whiteSpace: 'nowrap',
             transition: 'var(--transition)',
           }}>
             <Compass size={16} /> Explore
@@ -193,6 +203,7 @@ export const Navbar = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
+              whiteSpace: 'nowrap',
               transition: 'var(--transition)',
             }}>
               <BookOpen size={16} /> My Courses
@@ -203,6 +214,7 @@ export const Navbar = () => {
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
+            whiteSpace: 'nowrap',
             transition: 'var(--transition)',
           }}>
             About
@@ -527,7 +539,7 @@ export const Navbar = () => {
               </div>
             </>
           ) : (
-            <>
+            <div className="navbar-auth-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <Link to="/login" style={{
                 color: 'var(--text-primary)',
                 textDecoration: 'none',
@@ -539,7 +551,7 @@ export const Navbar = () => {
               <Link to="/signup" className="btn btn-primary btn-sm">
                 Sign Up
               </Link>
-            </>
+            </div>
           )}
 
           {/* Mobile Menu Icon */}
@@ -595,9 +607,31 @@ export const Navbar = () => {
             ['Dashboard', '/dashboard'], ['Explore courses', '/search'], ['My courses', '/my-courses'],
             ['My schedule', '/bookings'], ['Messages', '/messages'], ['Wallet', '/wallet'],
             ['Teacher studio', '/teacher/studio'], ['Profile settings', '/profile'],
+            ...(user.role === 'admin' ? [['Admin panel', '/admin']] : []),
           ] : [['Explore courses', '/search'], ['About', '/about'], ['Contact', '/contact']]).map(([label, path]) => (
             <Link key={path} className="navbar-mobile-link" to={path} onClick={() => setMobileMenuOpen(false)}>{label}</Link>
           ))}
+          {user && (
+            <button
+              type="button"
+              className="navbar-mobile-link"
+              onClick={() => { setMobileMenuOpen(false); handleLogout(); }}
+              style={{
+                background: 'none',
+                border: 0,
+                padding: '8px 0 0',
+                borderTop: '1px solid var(--glass-border)',
+                textAlign: 'left',
+                cursor: 'pointer',
+                color: 'var(--danger)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              <LogOut size={16} /> Log Out
+            </button>
+          )}
           {!user && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <Link

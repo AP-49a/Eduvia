@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 
 export const StarRating = ({ rating = 0, onRatingChange, readOnly = false, size = 20 }) => {
@@ -32,7 +33,7 @@ export const StarRating = ({ rating = 0, onRatingChange, readOnly = false, size 
         }
 
         return (
-          <button
+          <motion.button
             key={starValue}
             type="button"
             role="radio"
@@ -41,6 +42,9 @@ export const StarRating = ({ rating = 0, onRatingChange, readOnly = false, size 
             onClick={() => onRatingChange && onRatingChange(starValue)}
             onMouseEnter={() => setHoverRating(starValue)}
             onMouseLeave={() => setHoverRating(0)}
+            whileHover={{ scale: 1.22, rotate: -8 }}
+            whileTap={{ scaleX: 1.24, scaleY: 0.8 }}
+            transition={{ type: 'spring', stiffness: 480, damping: 18 }}
             style={{
               background: 'none',
               border: 'none',
@@ -49,7 +53,6 @@ export const StarRating = ({ rating = 0, onRatingChange, readOnly = false, size 
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              transition: 'transform 0.1s ease',
             }}
           >
             <Star
@@ -60,7 +63,7 @@ export const StarRating = ({ rating = 0, onRatingChange, readOnly = false, size 
                 transition: 'fill 0.15s ease, color 0.15s ease',
               }}
             />
-          </button>
+          </motion.button>
         );
       })}
     </div>

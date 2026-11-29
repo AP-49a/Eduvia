@@ -42,7 +42,7 @@ export const ReportButton = ({ targetType, target, label = 'Report' }) => {
     <button type="button" className="admin-action-button" onClick={() => setOpen(true)}><Flag size={14} />{label}</button>
     {open && <div className="report-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
       <section className="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-title">
-        <div className="report-dialog-heading"><div><h2 id="report-title">Report this {targetType}</h2><p>Your report will be reviewed by the SkillSwap moderation team.</p></div><button type="button" aria-label="Close report form" onClick={() => setOpen(false)}>×</button></div>
+        <div className="report-dialog-heading"><div><h2 id="report-title">Report this {targetType}</h2><p>Your report will be reviewed by the Eduvia moderation team.</p></div><button type="button" aria-label="Close report form" onClick={() => setOpen(false)}>×</button></div>
         <form onSubmit={submit}>
           <label>What is the concern?<select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>
           <label>Tell us what happened<textarea required minLength={10} maxLength={2000} value={details} onChange={(event) => setDetails(event.target.value)} placeholder="Add details that will help us review this report…" /></label>

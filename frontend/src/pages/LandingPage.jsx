@@ -49,7 +49,7 @@ export const LandingPage = () => {
             <button type="submit" aria-label="Search"><ArrowRight size={17} /></button>
           </form>
         </div>
-        <div className="landing-hero-aside" aria-label="How SkillSwap works">
+        <div className="landing-hero-aside" aria-label="How Eduvia works">
           <div className="hero-aside-top"><span className="hero-aside-mark"><BookOpen size={18} /></span><span>Knowledge goes both ways</span></div>
           <div className="exchange-steps">
             <div><span>01</span><p><strong>Find your person</strong><small>Choose a course or a peer instructor.</small></p></div>
@@ -78,7 +78,7 @@ export const LandingPage = () => {
 
       <section className="landing-bottom-cta">
         <div><span className="landing-kicker">A COMMUNITY BUILT ON SHARED KNOWLEDGE</span><h2>Bring one skill. Leave with another.</h2><p>Set up a profile, tell the community what you can offer, and find your next learning partner.</p></div>
-        <Link to="/signup" className="btn btn-primary">Join SkillSwap <ArrowRight size={16} /></Link>
+        <Link to="/signup" className="btn btn-primary">Join Eduvia <ArrowRight size={16} /></Link>
       </section>
     </div>
   );

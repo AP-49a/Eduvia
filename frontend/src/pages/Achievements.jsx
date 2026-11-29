@@ -34,7 +34,7 @@ export const Achievements = () => {
     {
       id: 'welcome_badge',
       title: 'First Step',
-      desc: 'Registered your account on SkillSwap.',
+      desc: 'Registered your account on Eduvia.',
       icon: <Award size={28} />,
       color: '#cda21b',
     },

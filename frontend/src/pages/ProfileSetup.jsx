@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import GlassCard from '../components/GlassCard.jsx';
-import { ChevronRight, ChevronLeft, Plus, X, Upload, Check } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ChevronLeft, Plus, X, Upload, Check } from 'lucide-react';
 
 const makeAvatar = (skin, hair, shirt, background) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="${background}"/><path d="M21 120c2-24 17-36 39-36s37 12 39 36" fill="${shirt}"/><path d="M34 54c-4-22 8-39 27-39s31 16 27 39l-4 12H38z" fill="${hair}"/><ellipse cx="60" cy="57" rx="24" ry="29" fill="${skin}"/><path d="M35 49c1-24 12-36 28-36 18 0 28 14 26 36-9-2-18-9-23-18-7 10-18 16-31 18" fill="${hair}"/><circle cx="51" cy="57" r="2" fill="#253247"/><circle cx="69" cy="57" r="2" fill="#253247"/><path d="M54 70c4 3 8 3 12 0" fill="none" stroke="#9a4e48" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -141,7 +141,18 @@ export const ProfileSetup = () => {
   };
 
   return (
-    <div style={{ maxWidth: '720px', margin: '40px auto', padding: '0 16px' }}>
+    <div style={{ maxWidth: '720px', margin: '32px auto 48px', padding: '0 16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
+        <button
+          type="button"
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/dashboard'))}
+          className="btn btn-outline btn-sm"
+        >
+          <ArrowLeft size={15} /> Back
+        </button>
+        <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Profile Settings</span>
+      </div>
+
       {/* Step Progress Indicators */}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px' }}>
         {[1, 2, 3].map((s) => (
@@ -220,7 +231,7 @@ export const ProfileSetup = () => {
                 About Me (Full Description)
               </label>
               <textarea
-                placeholder="Share your background, what you love teaching, and what your goals are on SkillSwap."
+                placeholder="Share your background, what you love teaching, and what your goals are on Eduvia."
                 value={about}
                 onChange={(e) => setAbout(e.target.value)}
                 className="glass-input"

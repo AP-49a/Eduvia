@@ -40,7 +40,7 @@ class ErrorBoundary extends React.Component {
         <section style={{ maxWidth: '560px', textAlign: 'center' }}>
           <h1>Something went wrong</h1>
           <p style={{ margin: '16px 0 24px', color: 'var(--text-secondary, #4a4a4a)' }}>
-            SkillSwap could not render this page. Retry the page, or reload the application if the problem continues.
+            Eduvia could not render this page. Retry the page, or reload the application if the problem continues.
           </p>
           {import.meta.env.DEV && (
             <pre style={{ marginBottom: '24px', whiteSpace: 'pre-wrap', textAlign: 'left' }}>

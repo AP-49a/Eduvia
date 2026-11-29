@@ -17,7 +17,7 @@ export const Sidebar = ({ className = '' }) => {
   const { user } = useAuth();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(() => {
-    try { return localStorage.getItem('skillswap-sidebar-collapsed') === 'true'; } catch { return false; }
+    try { return localStorage.getItem('eduvia-sidebar-collapsed') === 'true'; } catch { return false; }
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches);
@@ -51,11 +51,10 @@ export const Sidebar = ({ className = '' }) => {
   }
 
   const activeLabel = links.find((link) => location.pathname === link.path || (link.path !== '/dashboard' && location.pathname.startsWith(`${link.path}/`)))?.name || 'Navigation';
-  const dashboardSidebar = className.includes('dashboard-sidebar');
   const toggleCollapsed = () => {
     setCollapsed((value) => {
       const next = !value;
-      try { localStorage.setItem('skillswap-sidebar-collapsed', String(next)); } catch { /* Storage may be disabled. */ }
+      try { localStorage.setItem('eduvia-sidebar-collapsed', String(next)); } catch { /* Storage may be disabled. */ }
       return next;
     });
   };
@@ -63,16 +62,6 @@ export const Sidebar = ({ className = '' }) => {
   return (
     <aside
       className={`glass-panel app-sidebar ${className} ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'sidebar-mobile-open' : ''}`.trim()}
-      style={dashboardSidebar ? undefined : {
-        padding: '24px 16px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px',
-        width: '100%',
-        height: 'fit-content',
-        position: 'sticky',
-        top: '100px',
-      }}
     >
       <button
         type="button"

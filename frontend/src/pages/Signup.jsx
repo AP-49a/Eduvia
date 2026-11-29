@@ -67,7 +67,7 @@ export const Signup = () => {
     }}>
       <GlassCard className="hover-lift" style={{ width: '100%', maxWidth: '460px' }}>
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '6px' }}>Join SkillSwap</h2>
+          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '6px' }}>Join Eduvia</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>
             Get 100 Skill Credits on signup. Learn & teach skills today!
           </p>

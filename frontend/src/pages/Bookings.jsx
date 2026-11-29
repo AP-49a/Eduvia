@@ -122,7 +122,10 @@ export const Bookings = () => {
 
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
-    if (!reviewText.trim()) return;
+    if (!reviewText.trim()) {
+      showNotification('Review Required', 'Please write a short review before submitting.', 'error');
+      return;
+    }
 
     setReviewLoading(true);
     try {

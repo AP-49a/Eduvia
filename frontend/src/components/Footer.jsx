@@ -1,7 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Mail, Phone } from 'lucide-react';
+import { useAuth } from '../context/AuthContext.jsx';
+import EduviaLogo from './EduviaLogo.jsx';
 
 export const Footer = () => {
+  const { user } = useAuth();
+  const currentYear = new Date().getFullYear();
+
+  const links = [
+    { label: 'Explore', to: '/search' },
+    { label: 'About', to: '/about' },
+    { label: 'FAQ', to: '/faq' },
+    { label: 'Contact', to: '/contact' },
+    { label: 'Privacy Policy', to: '/privacy' },
+    { label: 'Terms of Service', to: '/terms' },
+    ...(user?.role === 'admin' ? [{ label: 'Admin', to: '/admin' }] : []),
+  ];
+
   return (
     <footer
       style={{
@@ -19,13 +35,34 @@ export const Footer = () => {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '24px',
+          gap: '20px',
         }}
       >
         <style>{`
+          .footer-brand-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+          }
+          .footer-contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+          }
           @media (min-width: 768px) {
             .footer-wrap {
               flex-direction: row !important;
+              align-items: flex-start !important;
+            }
+            .footer-brand-col {
+              align-items: flex-start;
+            }
+            .footer-contact-links {
+              justify-content: flex-start;
             }
           }
         `}</style>
@@ -40,29 +77,41 @@ export const Footer = () => {
             gap: '16px',
           }}
         >
-          <div>
-            &copy; {new Date().getFullYear()} SkillSwap Platform. All rights reserved.
+          <div className="footer-brand-col">
+            <Link to="/" aria-label="Eduvia home" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+              <EduviaLogo />
+            </Link>
+            <div className="footer-contact-links">
+              <a
+                href="mailto:support@eduvia.edu"
+                style={{ color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+              >
+                <Mail size={13} aria-hidden="true" /> support@eduvia.edu
+              </a>
+              <a
+                href="tel:+18005550199"
+                style={{ color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+              >
+                <Phone size={13} aria-hidden="true" /> +1 (800) 555-0199
+              </a>
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link to="/admin" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-              Admin
-            </Link>
-            <Link to="/about" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-              About
-            </Link>
-            <Link to="/contact" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-              Contact
-            </Link>
-            <Link to="/faq" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-              FAQ
-            </Link>
-            <Link to="/privacy" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-              Privacy Policy
-            </Link>
-            <Link to="/terms" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-              Terms of Service
-            </Link>
-          </div>
+
+          <nav aria-label="Footer navigation" style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            {links.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div style={{ width: '100%', borderTop: '1px solid var(--glass-border)', paddingTop: '16px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
+          &copy; {currentYear} Eduvia. All rights reserved.
         </div>
       </div>
     </footer>

@@ -166,22 +166,74 @@ async function renderNavbar() {
       <li><a href="/about.html" class="nav-link ${currentPath.includes('about') ? 'active' : ''}">About</a></li>
       <li><a href="/contact.html" class="nav-link ${currentPath.includes('contact') ? 'active' : ''}">Contact</a></li>
       <li><a href="/login.html" class="nav-link ${currentPath.includes('login') ? 'active' : ''}">Login</a></li>
-      <li><a href="/signup.html" class="btn btn-primary btn-sm">Join SkillSwap</a></li>
+      <li><a href="/signup.html" class="btn btn-primary btn-sm">Join Eduvia</a></li>
     `;
   }
   navContainer.innerHTML = `
     <nav class="navbar">
       <div class="container">
         <a href="/" class="logo">
-          <img src="/assets/logo.png" alt="SkillSwap" class="logo-img">
-          <span class="logo-skill">Skill<span class="logo-swap">Swap</span></span>
+          <img src="/eduvia-mark.svg" alt="Eduvia" class="logo-img">
+          <span class="logo-skill">Eduv<span class="logo-dot-i">ı</span>a</span>
         </a>
-        <ul class="nav-menu">
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav-menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <ul id="primary-nav-menu" class="nav-menu">
           ${menuHTML}
         </ul>
       </div>
     </nav>
   `;
+
+  const mobileToggle = navContainer.querySelector('.mobile-menu-toggle');
+  const navMenu = navContainer.querySelector('#primary-nav-menu');
+  if (mobileToggle && navMenu) {
+    const closeMenu = () => {
+      navMenu.classList.remove('is-open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+    };
+
+    mobileToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = navMenu.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    navMenu.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!navContainer.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
+  }
 
   const logoutButton = navContainer.querySelector('[data-action="logout"]');
   if (logoutButton) {
@@ -199,16 +251,23 @@ function renderFooter() {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <div class="logo" style="margin-bottom: 16px;">🤝 Skill<span>Swap</span></div>
+            <a href="/" class="logo" style="margin-bottom: 16px; text-decoration: none; display: inline-flex;">
+              <img src="/eduvia-mark.svg" alt="Eduvia" class="logo-img" style="height: 28px;">
+              <span class="logo-skill">Eduv<span class="logo-dot-i">ı</span>a</span>
+            </a>
             <p style="color: var(--secondary); font-size: 14px; max-width: 280px;">
-              Empowering people to share knowledge, swap skills, and grow together without currency restrictions.
+              Empowering people to share knowledge, teach courses, and grow together without currency restrictions.
             </p>
+            <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px;">
+              <a href="mailto:support@eduvia.edu">support@eduvia.edu</a>
+              <a href="tel:+18005550199">+1 (800) 555-0199</a>
+            </div>
           </div>
           <div>
             <h4 class="footer-heading">Platform</h4>
             <ul class="footer-links">
               <li><a href="/browse-skills.html">Browse Skills</a></li>
-              <li><a href="/about.html">How It Works</a></li>
+              <li><a href="/#how-it-works">How It Works</a></li>
               <li><a href="/signup.html">Join Today</a></li>
             </ul>
           </div>
@@ -216,6 +275,7 @@ function renderFooter() {
             <h4 class="footer-heading">Company</h4>
             <ul class="footer-links">
               <li><a href="/about.html">About Us</a></li>
+              <li><a href="/faq">FAQ</a></li>
               <li><a href="/contact.html">Contact Support</a></li>
             </ul>
           </div>
@@ -228,8 +288,8 @@ function renderFooter() {
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; ${new Date().getFullYear()} SkillSwap Inc. All rights reserved.</p>
-          <p>Made with ❤️ for Skill Swappers</p>
+          <p>&copy; ${new Date().getFullYear()} Eduvia. All rights reserved.</p>
+          <p>Made with ❤️ for Eduvia Learners</p>
         </div>
       </div>
     </footer>

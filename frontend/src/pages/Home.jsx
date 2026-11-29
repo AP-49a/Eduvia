@@ -35,16 +35,21 @@ const formatSessionDate = (date) => {
 
 const initials = (value = '') => value.slice(0, 2).toUpperCase() || 'SS';
 
+const dashboardCache = new Map();
+
 export const Home = () => {
   const { user } = useAuth();
-  const [dashboard, setDashboard] = useState(null);
-  const [courses, setCourses] = useState([]);
-  const [purchases, setPurchases] = useState([]);
-  const [transactions, setTransactions] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const cached = user?._id ? dashboardCache.get(String(user._id)) : null;
+  const [dashboard, setDashboard] = useState(() => cached?.dashboard ?? null);
+  const [courses, setCourses] = useState(() => cached?.courses ?? []);
+  const [purchases, setPurchases] = useState(() => cached?.purchases ?? []);
+  const [transactions, setTransactions] = useState(() => cached?.transactions ?? []);
+  const [loading, setLoading] = useState(() => !cached);
 
   useEffect(() => {
     let active = true;
+    const userId = user?._id ? String(user._id) : null;
+
     const loadDashboard = async () => {
       const [dashboardResult, coursesResult, purchasesResult, walletResult] = await Promise.allSettled([
         api.get('/users/dashboard'),
@@ -54,16 +59,29 @@ export const Home = () => {
       ]);
 
       if (!active) return;
-      if (dashboardResult.status === 'fulfilled') setDashboard(dashboardResult.value.data);
-      if (coursesResult.status === 'fulfilled') setCourses(coursesResult.value.data || []);
-      if (purchasesResult.status === 'fulfilled') setPurchases(purchasesResult.value.data || []);
-      if (walletResult.status === 'fulfilled') setTransactions(walletResult.value.data?.transactions || []);
+      const nextDashboard = dashboardResult.status === 'fulfilled' ? dashboardResult.value.data : (cached?.dashboard ?? null);
+      const nextCourses = coursesResult.status === 'fulfilled' ? (coursesResult.value.data || []) : (cached?.courses ?? []);
+      const nextPurchases = purchasesResult.status === 'fulfilled' ? (purchasesResult.value.data || []) : (cached?.purchases ?? []);
+      const nextTransactions = walletResult.status === 'fulfilled' ? (walletResult.value.data?.transactions || []) : (cached?.transactions ?? []);
+
+      setDashboard(nextDashboard);
+      setCourses(nextCourses);
+      setPurchases(nextPurchases);
+      setTransactions(nextTransactions);
+      if (userId) {
+        dashboardCache.set(userId, {
+          dashboard: nextDashboard,
+          courses: nextCourses,
+          purchases: nextPurchases,
+          transactions: nextTransactions,
+        });
+      }
       setLoading(false);
     };
 
     if (user) loadDashboard();
     return () => { active = false; };
-  }, [user]);
+  }, [user, cached]);
 
   const completedSessions = (dashboard?.progress?.learned || 0) + (dashboard?.progress?.taught || 0);
   const upcomingSessions = dashboard?.upcomingSessions || [];
@@ -77,7 +95,16 @@ export const Home = () => {
     return courses.filter((course) => !purchasedIds.has(String(course._id))).slice(0, 4);
   }, [courses, purchases]);
 
-  if (loading) return <Loader fullPage />;
+  if (loading) {
+    return (
+      <div className="dashboard-shell">
+        <Sidebar className="dashboard-sidebar" />
+        <main className="dashboard-main" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 'calc(100vh - 64px)' }}>
+          <Loader />
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="dashboard-shell">
@@ -132,7 +159,7 @@ export const Home = () => {
             <section className="learning-panel">
               <div className="learning-copy">
                 <span className="state-pill"><span /> {currentCourse ? 'ENROLLED COURSE' : 'YOUR LEARNING SPACE'}</span>
-                <div className="track-id">{currentCourse ? currentCourse.category || 'COURSE' : 'SKILLSWAP · LEARN TOGETHER'}</div>
+                <div className="track-id">{currentCourse ? currentCourse.category || 'COURSE' : 'EDUVIA · LEARN TOGETHER'}</div>
                 <h2>{currentCourse?.title || 'Make your next skill exchange count'}</h2>
                 <p>
                   {currentCourse?.description || 'Explore a growing library of peer-led courses, or book a session with someone who knows what you want to learn.'}

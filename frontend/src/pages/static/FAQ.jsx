@@ -3,7 +3,7 @@ import GlassCard from '../../components/GlassCard.jsx';
 
 export const FAQ = () => {
   const faqs = [
-    { q: 'Is it completely free?', a: 'Yes! SkillSwap operates on a credit system. You earn credits by teaching others, and spend those credits to learn. No real money is required.' },
+    { q: 'Is it completely free?', a: 'Yes! Eduvia operates on a credit system. You earn credits by teaching others, and spend those credits to learn. No real money is required.' },
     { q: 'How many credits do I get when I start?', a: 'Every new user gets 100 welcome credits on completing registration.' },
     { q: 'How are session rates determined?', a: 'Session rates are fixed at 20 credits per hour. This guarantees fair trade across all disciplines.' },
     { q: 'What happens if a user is late or skips a session?', a: 'You can cancel or reschedule bookings from your active calendar up to 1 hour before start. You can also report users in their profile.' },

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up - SkillSwap</title>
+  <meta name="description" content="Create a free Eduvia account to teach skills, earn credits, and learn from peers.">
+  <title>Sign Up - Eduvia</title>
   <link rel="stylesheet" href="/css/styles.css">
   <style>
     .auth-container {
@@ -70,7 +71,7 @@
         });
 
         if (res.success) {
-          showToast('Account created! Welcome to SkillSwap!', 'success');
+          showToast('Account created! Welcome to Eduvia!', 'success');
           localStorage.setItem('user', JSON.stringify(res.data));
 
           setTimeout(() => {

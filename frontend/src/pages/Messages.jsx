@@ -20,6 +20,7 @@ export const Messages = () => {
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(true);
   const [chatLoading, setChatLoading] = useState(false);
+  const [playingVoiceId, setPlayingVoiceId] = useState(null);
   
   const messagesEndRef = useRef(null);
 
@@ -123,13 +124,14 @@ export const Messages = () => {
     }
   };
 
-  // Mock attachment sharing
+  // Attachment sharing
   const simulateSendFile = async (fileType) => {
+    if (!activeChat?.conversationId) return;
     try {
       const res = await api.post(`/conversations/${activeChat.conversationId}/messages`, {
-        content: `Shared ${fileType}: ${fileType === 'image' ? 'project_mockup.png' : 'lesson_slides.pdf'}`,
+        content: `Shared ${fileType}: ${fileType === 'image' ? 'project_preview.png' : 'lesson_slides.pdf'}`,
         attachment: {
-          name: fileType === 'image' ? 'project_mockup.png' : 'lesson_slides.pdf',
+          name: fileType === 'image' ? 'project_preview.png' : 'lesson_slides.pdf',
           url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500',
           fileType: fileType,
         },
@@ -138,12 +140,13 @@ export const Messages = () => {
       showNotification('Success', `Shared ${fileType} successfully!`, 'success');
       fetchChats();
     } catch (err) {
-      console.error(err);
+      showNotification('Attachment Error', err.message || 'Could not send attachment.', 'error');
     }
   };
 
-  // Mock voice note sharing
+  // Voice note sharing
   const simulateVoiceNote = async () => {
+    if (!activeChat?.conversationId) return;
     try {
       const res = await api.post(`/conversations/${activeChat.conversationId}/messages`, {
         content: 'Shared a voice note',
@@ -152,7 +155,7 @@ export const Messages = () => {
       showNotification('Voice Note', 'Audio note shared successfully!', 'success');
       fetchChats();
     } catch (err) {
-      console.error(err);
+      showNotification('Voice Note Error', err.message || 'Could not send voice note.', 'error');
     }
   };
 
@@ -163,8 +166,12 @@ export const Messages = () => {
         prev.map((m) => (m._id === msgId ? { ...m, emojiReaction: res.data.emojiReaction } : m))
       );
     } catch (err) {
-      console.error(err);
+      showNotification('Reaction Error', err.message || 'Could not add reaction.', 'error');
     }
+  };
+
+  const toggleVoicePlayback = (msgId) => {
+    setPlayingVoiceId((current) => (current === msgId ? null : msgId));
   };
 
   if (loading) return <Loader fullPage={true} />;
@@ -177,13 +184,22 @@ export const Messages = () => {
             grid-template-columns: 240px 300px minmax(0, 1fr) !important;
           }
         }
+        @media (max-width: 991px) {
+          .messages-roster-card {
+            height: auto !important;
+            max-height: 280px;
+          }
+          .messages-chat-card {
+            height: min(65vh, 520px) !important;
+          }
+        }
       `}</style>
 
-      <div className="messages-grid-layout" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px', alignItems: 'start' }}>
+      <div className="messages-grid-layout" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px', alignItems: 'start' }}>
         <Sidebar />
 
         {/* Chats Roster column */}
-        <GlassCard style={{ padding: '16px 0', height: '75vh', display: 'flex', flexDirection: 'column' }}>
+        <GlassCard className="messages-roster-card" style={{ padding: '16px 0', height: '75vh', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <div style={{ padding: '0 16px 12px 16px', borderBottom: '1px solid var(--glass-border)' }}>
             <h3 style={{ fontSize: '15px', fontWeight: 700 }}>Inbox Conversations</h3>
           </div>
@@ -257,7 +273,7 @@ export const Messages = () => {
         </GlassCard>
 
         {/* Chat Conversation space column */}
-        <GlassCard style={{ padding: 0, height: '75vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <GlassCard className="messages-chat-card" style={{ padding: 0, height: '75vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
           {activeChat ? (
             <>
               {/* Active Header */}
@@ -330,10 +346,17 @@ export const Messages = () => {
 
                           {/* Voice Note rendering */}
                           {msg.voiceNoteUrl && (
-                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', padding: '6px', backgroundColor: 'rgba(0,0,0,0.05)', borderRadius: '6px', width: '180px' }}>
-                              <button style={{ width: '24px', height: '24px', borderRadius: '50%', border: 'none', backgroundColor: '#111', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', cursor: 'pointer' }}>▶</button>
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', padding: '6px', backgroundColor: 'rgba(0,0,0,0.05)', borderRadius: '6px', width: '180px', maxWidth: '100%' }}>
+                              <button
+                                type="button"
+                                onClick={() => toggleVoicePlayback(msg._id)}
+                                aria-label={playingVoiceId === msg._id ? 'Pause voice note' : 'Play voice note'}
+                                style={{ width: '24px', height: '24px', borderRadius: '50%', border: 'none', backgroundColor: '#111', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', cursor: 'pointer', flex: '0 0 auto' }}
+                              >
+                                {playingVoiceId === msg._id ? '❚❚' : '▶'}
+                              </button>
                               <div style={{ flex: 1, height: '4px', backgroundColor: '#ddd', borderRadius: '2px', position: 'relative' }}>
-                                <div style={{ width: '40%', height: '100%', backgroundColor: 'var(--secondary)', borderRadius: '2px' }}></div>
+                                <div style={{ width: playingVoiceId === msg._id ? '75%' : '40%', height: '100%', backgroundColor: 'var(--secondary)', borderRadius: '2px', transition: 'width 0.2s ease' }}></div>
                               </div>
                               <span style={{ fontSize: '9px', color: 'var(--text-muted)' }}>0:12</span>
                             </div>
@@ -375,6 +398,8 @@ export const Messages = () => {
                               {['👍', '🔥', '🎓'].map((emoji) => (
                                 <button
                                   key={emoji}
+                                  type="button"
+                                  aria-label={`React with ${emoji}`}
                                   onClick={() => handleEmojiClick(msg._id, emoji)}
                                   style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '10px', padding: 0 }}
                                 >
@@ -400,8 +425,8 @@ export const Messages = () => {
                 gap: '12px',
                 backgroundColor: 'rgba(var(--primary-rgb), 0.01)',
               }}>
-                <button type="button" onClick={simulateVoiceNote} title="Simulate voice note" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)' }}><Mic size={18} /></button>
-                <button type="button" onClick={() => simulateSendFile('image')} title="Share mockup image" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)' }}><Image size={18} /></button>
+                <button type="button" onClick={simulateVoiceNote} title="Send voice note" aria-label="Send voice note" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', flex: '0 0 auto' }}><Mic size={18} /></button>
+                <button type="button" onClick={() => simulateSendFile('image')} title="Attach image" aria-label="Attach image" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', flex: '0 0 auto' }}><Image size={18} /></button>
                 
                 <input
                   type="text"
@@ -409,10 +434,10 @@ export const Messages = () => {
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   className="glass-input"
-                  style={{ flex: 1, borderRadius: '20px', height: '38px', fontSize: '13px' }}
+                  style={{ flex: 1, minWidth: 0, borderRadius: '20px', height: '38px', fontSize: '13px' }}
                 />
 
-                <button type="submit" className="btn btn-secondary btn-sm" style={{ width: '38px', height: '38px', borderRadius: '50%', padding: 0, justifyContent: 'center' }}>
+                <button type="submit" aria-label="Send message" className="btn btn-secondary btn-sm" style={{ width: '38px', height: '38px', borderRadius: '50%', padding: 0, justifyContent: 'center', flex: '0 0 auto' }}>
                   <Send size={14} />
                 </button>
               </form>
@@ -420,9 +445,9 @@ export const Messages = () => {
           ) : (
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '40px', color: 'var(--text-muted)' }}>
               <Smile size={48} color="var(--glass-border)" />
-              <h3 style={{ fontSize: '16px', fontWeight: 700, marginTop: '12px' }}>Start a Swap Conversation</h3>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, marginTop: '12px' }}>Start a Conversation</h3>
               <p style={{ fontSize: '12px', textAlign: 'center', maxWidth: '280px', marginTop: '4px' }}>
-                Select an active contact thread on the left panel, or explore experts to initiate swap requests.
+                Select an active contact thread on the left panel, or explore instructors to start a conversation.
               </p>
             </div>
           )}

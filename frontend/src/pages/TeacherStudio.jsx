@@ -439,7 +439,7 @@ export const TeacherStudio = () => {
               <div>
                 <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '8px' }}>No Courses Yet</h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '14px', maxWidth: '400px', lineHeight: '1.5' }}>
-                  Create your first course and start teaching on SkillSwap. Share your knowledge and earn credits.
+                  Create your first course and start teaching on Eduvia. Share your knowledge and earn credits.
                 </p>
               </div>
               <Link

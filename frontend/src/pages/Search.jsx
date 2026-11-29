@@ -173,7 +173,7 @@ export const Search = () => {
               </div>
 
               {/* Category dropdown */}
-              <div style={{ flex: '0 1 200px' }}>
+              <div style={{ flex: '1 1 180px', minWidth: 0 }}>
                 <select
                   value={categoryInput || 'All Categories'}
                   onChange={(e) => handleCategorySelect(e.target.value)}

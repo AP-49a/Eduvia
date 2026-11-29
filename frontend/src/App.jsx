@@ -1,9 +1,11 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
+import { MotionConfig } from 'framer-motion';
 import './App.css';
 import { useAuth } from './context/AuthContext.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import PageMetadata from './components/PageMetadata.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import Login from './pages/Login.jsx';
@@ -55,7 +57,9 @@ const PublicLayout = () => {
 
 function App() {
   return (
-    <Routes>
+    <MotionConfig reducedMotion="user">
+      <PageMetadata />
+      <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
@@ -89,8 +93,9 @@ function App() {
         <Route path="/admin" element={<Suspense fallback={<Loader fullPage />}><AdminPanel /></Suspense>} />
         <Route path="/u/:username" element={<UserProfile />} />
       </Route>
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+      <Route path="*" element={<><Navbar /><main className="container app-content"><NotFound /></main><Footer /></>} />
+      </Routes>
+    </MotionConfig>
   );
 }
 

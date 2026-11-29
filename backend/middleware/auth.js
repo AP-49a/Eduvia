@@ -35,7 +35,7 @@ const protect = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'User no longer exists' });
     }
     if (req.user.accountStatus === 'suspended') {
-      return res.status(403).json({ success: false, message: 'This account is suspended. Contact SkillSwap support for help.' });
+      return res.status(403).json({ success: false, message: 'This account is suspended. Contact Eduvia support for help.' });
     }
 
     next();

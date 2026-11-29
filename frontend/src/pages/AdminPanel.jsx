@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import {
   Activity, ArrowUpRight, BookOpen, CalendarDays, ChartNoAxesColumnIncreasing,
   ChevronLeft, ChevronRight, Coins, LayoutDashboard, RefreshCw, ShieldCheck,
-  Trash2, Users, Star, Search, Check, X, Ban, RotateCcw, Menu, Settings,
+  Trash2, Users, Star, Search, Check, X, Ban, RotateCcw, Settings,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useNotification } from '../context/NotificationContext.jsx';
@@ -24,7 +24,6 @@ export const AdminPanel = () => {
   const { user, loading: authLoading } = useAuth();
   const { showNotification } = useNotification();
   const [section, setSection] = useState('overview');
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [records, setRecords] = useState([]);
   const [dashboard, setDashboard] = useState(null);
   const [analytics, setAnalytics] = useState(null);
@@ -213,14 +212,14 @@ export const AdminPanel = () => {
   ];
 
   return <div className="admin-page">
-    <header className="admin-heading"><div><span className="admin-eyebrow"><ShieldCheck size={14} /> SKILLSWAP ADMIN</span><h1>Good to see you, {user.name?.split(' ')[0] || user.username || 'Admin'}.</h1><p>Manage the SkillSwap community and keep learning moving forward.</p></div><div className="admin-heading-actions"><small>{lastUpdated ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}</small><button className="admin-refresh" type="button" onClick={loadSection} disabled={loading}><RefreshCw size={15} className={loading ? 'admin-spinning' : ''} /> Refresh</button></div></header>
-    <div className={`admin-layout ${sidebarCollapsed ? 'is-collapsed' : ''}`}>
-      <aside className="admin-menu" aria-label="Admin sections"><button className="admin-collapse-button" type="button" onClick={() => setSidebarCollapsed((value) => !value)} aria-label={sidebarCollapsed ? 'Expand navigation' : 'Collapse navigation'} title={sidebarCollapsed ? 'Expand navigation' : 'Collapse navigation'}><Menu size={18} /></button>{groups.map((group) => <div className="admin-nav-group" key={group.title}><span className="admin-menu-title">{group.title}</span>{group.items.map(({ id, label, icon: Icon }) => <button key={id} type="button" title={sidebarCollapsed ? label : undefined} aria-label={label} className={`admin-menu-item ${section === id ? 'is-active' : ''}`} onClick={() => changeSection(id)}><Icon size={16} /><span>{label}</span></button>)}</div>)}<div className="admin-menu-note"><ShieldCheck size={16} /><span>Administrator access and changes are recorded.</span></div></aside>
+    <header className="admin-heading"><div><span className="admin-eyebrow"><ShieldCheck size={14} /> EDUVIA ADMIN</span><h1>Good to see you, {user.name?.split(' ')[0] || user.username || 'Admin'}.</h1><p>Manage the Eduvia community and keep learning moving forward.</p></div><div className="admin-heading-actions"><small>{lastUpdated ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}</small><button className="admin-refresh" type="button" onClick={loadSection} disabled={loading}><RefreshCw size={15} className={loading ? 'admin-spinning' : ''} /> Refresh</button></div></header>
+    <div className="admin-layout">
+      <aside className="admin-menu" aria-label="Admin sections">{groups.map((group) => <div className="admin-nav-group" key={group.title}><span className="admin-menu-title">{group.title}</span>{group.items.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-label={label} className={`admin-menu-item ${section === id ? 'is-active' : ''}`} onClick={() => changeSection(id)}><Icon size={16} /><span>{label}</span></button>)}</div>)}<div className="admin-menu-note"><ShieldCheck size={16} /><span>Administrator access and changes are recorded.</span></div></aside>
       <main className="admin-main">
         {error && <div className="admin-error" role="alert">{error}<button type="button" onClick={loadSection}>Try again</button></div>}
 
         {section === 'overview' && <>
-          <div className="admin-section-title"><div><h2>Platform overview</h2><p>Live totals from the existing SkillSwap records.</p></div></div>
+          <div className="admin-section-title"><div><h2>Platform overview</h2><p>Live totals from the existing Eduvia records.</p></div></div>
           <div className="admin-metrics">{statCards.map(([label, value, Icon]) => <article className="admin-metric" key={label}><div className="admin-metric-icon"><Icon size={19} /></div><span>{label}</span><strong>{loading ? '…' : Number(value).toLocaleString()}</strong></article>)}</div>
           <div className="admin-overview-grid"><section className="admin-card"><div className="admin-card-heading"><div><h3>Recent registrations</h3><p>Newest member accounts.</p></div><Users size={18} /></div>{dashboard?.recentUsers?.length ? <div className="admin-simple-list">{dashboard.recentUsers.map((member) => <div key={member._id}><div><Link className="admin-member-link" to={`/u/${member.username}`}>@{member.username}</Link><small>{member.email}</small></div><time>{dateLabel(member.createdAt)}</time></div>)}</div> : <div className="admin-empty">{loading ? 'Loading recent registrations…' : 'No member registrations yet.'}</div>}</section>
             <section className="admin-card"><div className="admin-card-heading"><div><h3>Most unlocked courses</h3><p>Based on recorded course purchases.</p></div><BookOpen size={18} /></div>{dashboard?.popularCourses?.length ? <div className="admin-simple-list">{dashboard.popularCourses.map((course) => <div key={course._id}><div><strong>{course.title}</strong><small>{Number(course.rating || 0).toFixed(1)} ★ rating</small></div><b>{course.unlocks} unlocks</b></div>)}</div> : <div className="admin-empty">{loading ? 'Loading course activity…' : 'No course unlocks recorded yet.'}</div>}</section></div>
@@ -246,7 +245,7 @@ export const AdminPanel = () => {
 
         {section === 'logs' && <section className="admin-card admin-table-card"><div className="admin-section-title"><div><h2>Administrative activity</h2><p>Append-only record of changes made through admin controls.</p></div><span className="admin-count">{pagination.total ?? 0} logs</span></div><div className="admin-toolbar">{searchControl}{filterSelect(adminFilter, setAdminFilter, [['','All administrators'], ...adminOptions.map((admin) => [admin._id, admin.username])], 'Filter by administrator')}{dateControls}</div>{loading ? <div className="admin-loading">Loading activity logs…</div> : records.length ? <div className="admin-table-scroll"><table className="admin-table"><thead><tr><th>Date</th><th>Administrator</th><th>Action</th><th>Resource</th><th>Description</th><th>Reference</th></tr></thead><tbody>{records.map((log) => <tr key={log._id}><td>{dateLabel(log.createdAt,true)}</td><td>{log.admin?.username || '—'}</td><td><span className="admin-tag">{log.action}</span></td><td>{log.resourceType}</td><td>{log.description}</td><td>{log.resourceId || '—'}</td></tr>)}</tbody></table></div> : <div className="admin-empty">No administrative actions recorded yet.</div>}{paginationControls}</section>}
 
-        {section !== 'overview' && section !== 'analytics' && section !== 'credits' && <div className="admin-footnote"><ArrowUpRight size={14} /> Admin information is available only to authorized SkillSwap administrators.</div>}
+        {section !== 'overview' && section !== 'analytics' && section !== 'credits' && <div className="admin-footnote"><ArrowUpRight size={14} /> Admin information is available only to authorized Eduvia administrators.</div>}
       </main>
     </div>
   </div>;

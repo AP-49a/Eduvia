@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }) => {
       const userData = res.data;
 
       setUser(userData);
-      showNotification('Registration successful', `Welcome to SkillSwap, @${userData.username}!`, 'success');
+      showNotification('Registration successful', `Welcome to Eduvia, @${userData.username}!`, 'success');
       return userData;
     } catch (error) {
       showNotification('Signup Failed', error.message, 'error');

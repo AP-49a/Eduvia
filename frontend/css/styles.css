@@ -1,15 +1,15 @@
-/* Google Font: Inter */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Google Font: Inter & Plus Jakarta Sans */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 /* Color Palette Constants & Global Reset */
 :root {
-  --primary-blue: #2563EB;
-  --dark-blue: #1E3A8A;
+  --primary-blue: #0066FF;
+  --dark-blue: #0052CC;
   --emerald: #10B981;
   --dark-emerald: #047857;
   --background: #F8FAFC;
   --cards: #FFFFFF;
-  --text: #0F172A;
+  --text: #081427;
   --secondary: #64748B;
   --border: #E2E8F0;
   
@@ -45,11 +45,28 @@ body {
   display: block;
 }
 .logo > span {
-  color: darkblue; /* Skill */
+  color: #081427;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.03em;
 }
 
-.logo > span > span {
-  color: rgb(52, 52, 255); /* Swap */
+.logo-dot-i {
+  position: relative;
+  display: inline-block;
+}
+
+.logo-dot-i::after {
+  content: '';
+  position: absolute;
+  top: 0.03em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: #0066FF;
 }
 
 body {
@@ -117,6 +134,67 @@ ul {
   display: flex;
   align-items: center;
   gap: 24px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--cards);
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mobile-menu-toggle:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+}
+
+@media (max-width: 900px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .navbar .nav-menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 16px 24px 20px;
+    background-color: var(--cards);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    z-index: 99;
+  }
+
+  .navbar .nav-menu.is-open {
+    display: flex;
+  }
+
+  .navbar .nav-menu li {
+    width: 100%;
+  }
+
+  .navbar .nav-menu .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px;
+  }
+
+  .navbar .nav-menu .btn {
+    width: 100%;
+    margin-top: 6px;
+  }
 }
 
 .nav-link {

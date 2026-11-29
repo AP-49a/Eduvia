@@ -543,7 +543,7 @@ export const CourseDetails = () => {
                     marginTop: '4px',
                   }}
                 >
-                  {teacherAbout || 'Peer instructor on SkillSwap.'}
+                  {teacherAbout || 'Peer instructor on Eduvia.'}
                 </p>
               </div>
             </div>
