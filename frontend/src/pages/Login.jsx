@@ -35,7 +35,7 @@ export const Login = () => {
 
     setFormLoading(true);
     try {
-      const signedInUser = await login(emailOrUsername, password);
+      const signedInUser = await login(emailOrUsername.trim(), password);
       const requestedPath = location.state?.from?.pathname;
       if (requestedPath === '/admin' && signedInUser.role !== 'admin') {
         showNotification('Admin access required', 'This account is a standard member. Ask an existing administrator to grant admin access.', 'error');

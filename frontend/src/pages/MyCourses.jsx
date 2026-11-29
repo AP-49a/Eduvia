@@ -14,27 +14,31 @@ import {
   CheckCircle,
 } from 'lucide-react';
 
+const purchasedCoursesCache = { data: null };
+
 export const MyCourses = () => {
-  const [purchases, setPurchases] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [purchases, setPurchases] = useState(() => purchasedCoursesCache.data ?? []);
+  const [loading, setLoading] = useState(() => purchasedCoursesCache.data === null);
   const [error, setError] = useState(null);
 
   const fetchPurchasedCourses = async () => {
-    setLoading(true);
+    if (purchasedCoursesCache.data === null) setLoading(true);
     setError(null);
     try {
       const res = await api.get('/courses/purchased');
-      if (res && res.success && Array.isArray(res.data)) {
-        setPurchases(res.data);
-      } else if (Array.isArray(res)) {
-        setPurchases(res);
-      } else {
-        setPurchases([]);
-      }
+      const next = (res && res.success && Array.isArray(res.data))
+        ? res.data
+        : Array.isArray(res)
+          ? res
+          : [];
+      purchasedCoursesCache.data = next;
+      setPurchases(next);
     } catch (err) {
       console.error('Failed to fetch purchased courses:', err);
-      setError(err.message || 'Unable to load your enrolled courses. Please try again.');
-      setPurchases([]);
+      if (purchasedCoursesCache.data === null) {
+        setError(err.message || 'Unable to load your enrolled courses. Please try again.');
+        setPurchases([]);
+      }
     } finally {
       setLoading(false);
     }

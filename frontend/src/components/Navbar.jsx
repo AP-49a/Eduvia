@@ -37,6 +37,7 @@ export const Navbar = () => {
   const profileRef = useRef(null);
   const notiRef = useRef(null);
   const navRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     if (!user) {
@@ -75,6 +76,16 @@ export const Navbar = () => {
         setProfileDropdownOpen(false);
         setNotiDropdownOpen(false);
         setMobileMenuOpen(false);
+      } else if (
+        event.key === '/' &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) &&
+        !document.activeElement?.isContentEditable
+      ) {
+        event.preventDefault();
+        searchInputRef.current?.focus();
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -171,10 +182,11 @@ export const Navbar = () => {
         <form className="navbar-search" onSubmit={handleSearch} role="search">
           <Search size={17} aria-hidden="true" />
           <input
+            ref={searchInputRef}
             type="search"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search courses, skills, or topics..."
+            placeholder="Search courses, skills, or topics... (Press /)"
             aria-label="Search courses, skills, or topics"
           />
         </form>

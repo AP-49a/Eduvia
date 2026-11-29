@@ -18,53 +18,61 @@ const POPULAR_CATEGORIES = [
   'Other',
 ];
 
+const coursesCache = new Map();
+
 export const Search = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // Search & Category states
   const initialSearch = searchParams.get('search') || searchParams.get('query') || '';
   const initialCategory = searchParams.get('category') || '';
+
+  const buildEndpoint = useCallback(() => {
+    const params = new URLSearchParams();
+    const currentSearch = searchParams.get('search') || searchParams.get('query');
+    const currentCategory = searchParams.get('category');
+
+    if (currentSearch && currentSearch.trim()) {
+      params.append('search', currentSearch.trim().replace(/\s+/g, ' '));
+    }
+    if (currentCategory && currentCategory !== 'All Categories') {
+      params.append('category', currentCategory.trim());
+    }
+    const queryString = params.toString();
+    return queryString ? `/courses?${queryString}` : '/courses';
+  }, [searchParams]);
+
+  const initialEndpoint = buildEndpoint();
+  const [courses, setCourses] = useState(() => coursesCache.get(initialEndpoint) ?? []);
+  const [loading, setLoading] = useState(() => !coursesCache.has(initialEndpoint));
+  const [error, setError] = useState(null);
 
   const [searchInput, setSearchInput] = useState(initialSearch);
   const [categoryInput, setCategoryInput] = useState(initialCategory);
 
   const fetchCourses = useCallback(async () => {
-    setLoading(true);
+    const endpoint = buildEndpoint();
+    if (!coursesCache.has(endpoint)) {
+      setLoading(true);
+    }
     setError(null);
     try {
-      const params = new URLSearchParams();
-      const currentSearch = searchParams.get('search') || searchParams.get('query');
-      const currentCategory = searchParams.get('category');
-
-      if (currentSearch && currentSearch.trim()) {
-        params.append('search', currentSearch.trim());
-      }
-      if (currentCategory && currentCategory !== 'All Categories') {
-        params.append('category', currentCategory.trim());
-      }
-
-      const queryString = params.toString();
-      const endpoint = queryString ? `/courses?${queryString}` : '/courses';
-
       const res = await api.get(endpoint);
-      if (res && res.success && Array.isArray(res.data)) {
-        setCourses(res.data);
-      } else if (Array.isArray(res)) {
-        setCourses(res);
-      } else {
-        setCourses([]);
-      }
+      const nextCourses = (res && res.success && Array.isArray(res.data))
+        ? res.data
+        : Array.isArray(res)
+          ? res
+          : [];
+      coursesCache.set(endpoint, nextCourses);
+      setCourses(nextCourses);
     } catch (err) {
       console.error('Failed to fetch courses:', err);
-      setError(err.message || 'Unable to load courses. Please try again.');
-      setCourses([]);
+      if (!coursesCache.has(endpoint)) {
+        setError(err.message || 'Unable to load courses. Please try again.');
+        setCourses([]);
+      }
     } finally {
       setLoading(false);
     }
-  }, [searchParams]);
+  }, [buildEndpoint]);
 
   useEffect(() => {
     fetchCourses();
@@ -73,8 +81,9 @@ export const Search = () => {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const newParams = {};
-    if (searchInput.trim()) {
-      newParams.search = searchInput.trim();
+    const normalizedSearch = searchInput.trim().replace(/\s+/g, ' ');
+    if (normalizedSearch) {
+      newParams.search = normalizedSearch;
     }
     if (categoryInput && categoryInput !== 'All Categories') {
       newParams.category = categoryInput;
