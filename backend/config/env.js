@@ -35,7 +35,7 @@ const config = {
   jwtSecret: process.env.JWT_SECRET,
   mongoUri: process.env.MONGO_URI,
   enableCustomDns: process.env.ENABLE_CUSTOM_DNS === 'true',
-  frontendOrigins: (process.env.FRONTEND_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5000,http://127.0.0.1:5000')
+  frontendOrigins: (process.env.FRONTEND_ORIGINS || 'https://eduvialearn.vercel.app,http://localhost:5173,http://127.0.0.1:5173,http://localhost:5000,http://127.0.0.1:5000')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
